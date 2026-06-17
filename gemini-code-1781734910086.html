@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShreyashRanksLive</title>
+    <style>
+        :root {
+            --bg-color: #0f1923;
+            --surface-color: #1f2326;
+            --accent-color: #ff4655;
+            --text-main: #ece8e1;
+            --text-muted: #8b978f;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 40px 20px;
+            padding-bottom: 100px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Admin Button Styling */
+        #admin-login-container {
+            text-align: center;
+        }
+
+        #auth-btn {
+            background-color: #333;
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        #auth-btn:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .category {
+            background-color: var(--surface-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .category-header h2 {
+            color: var(--accent-color);
+        }
+
+        .rank-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .rank-item {
+            background-color: #2b3137;
+            padding: 15px 20px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-content {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .rank-number {
+            color: var(--text-muted);
+            font-weight: bold;
+            width: 25px;
+        }
+
+        /* --- Admin UI Elements (Hidden by Default) --- */
+        .admin-only {
+            display: none;
+        }
+
+        body.admin-mode .admin-only {
+            display: flex;
+            gap: 8px;
+        }
+
+        body.admin-mode .admin-only-block {
+            display: block;
+        }
+
+        button {
+            background-color: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--text-muted);
+            color: var(--bg-color);
+        }
+
+        .btn-add {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-add:hover {
+            background-color: #ff6b77;
+            border-color: #ff6b77;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #ff4655;
+            border-color: #ff4655;
+            color: white;
+        }
+
+        .admin-dashboard {
+            background-color: #ff465520;
+            border: 1px solid var(--accent-color);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ShreyashRanksLive</h1>
+        <div id="admin-login-container">
+            <button id="auth-btn" onclick="toggleAdminAuth()">Admin Login</button>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <div class="admin-dashboard admin-only admin-only-block">
+            <h3 style="color: var(--accent-color); margin-bottom: 10px;">Admin Dashboard Active</h3>
+            <p style="margin-bottom: 15px; font-size: 0.9rem;">You can now edit rankings. Click Export to save a new HTML file.</p>
+            <button class="btn-add" onclick="exportHTML()">📥 Export Changes to File</button>
+        </div>
+
+        <div class="category">
+            <div class="category-header">
+                <h2>Top Tactical Players</h2>
+                <button class="btn-add admin-only" onclick="addNewItem(this)">+ Add Player</button>
+            </div>
+            <div class="rank-list">
+                <div class="rank-item">
+                    <div class="item-content">
+                        <span class="rank-number">1</span>
+                        <span class="item-name">GhostPeek</span>
+                    </div>
+                    <div class="admin-controls admin-only">
+                        <button onclick="moveUp(this)">↑</button>
+                        <button onclick="moveDown(this)">↓</button>
+                        <button class="btn-danger" onclick="deleteItem(this)">X</button>
+                    </div>
+                </div>
+                <div class="rank-item">
+                    <div class="item-content">
+                        <span class="rank-number">2</span>
+                        <span class="item-name">Invisible Flank God</span>
+                    </div>
+                    <div class="admin-controls admin-only">
+                        <button onclick="moveUp(this)">↑</button>
+                        <button onclick="moveDown(this)">↓</button>
+                        <button class="btn-danger" onclick="deleteItem(this)">X</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="category-header">
+                <h2>Funniest Comm Moments</h2>
+                <button class="btn-add admin-only" onclick="addNewItem(this)">+ Add Moment</button>
+            </div>
+            <div class="rank-list">
+                <div class="rank-item">
+                    <div class="item-content">
+                        <span class="rank-number">1</span>
+                        <span class="item-name">The "He's One HP" Incident</span>
+                    </div>
+                    <div class="admin-controls admin-only">
+                        <button onclick="moveUp(this)">↑</button>
+                        <button onclick="moveDown(this)">↓</button>
+                        <button class="btn-danger" onclick="deleteItem(this)">X</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_PASS = "Yoru8125";
+
+        function toggleAdminAuth() {
+            if (document.body.classList.contains('admin-mode')) {
+                // Logout
+                document.body.classList.remove('admin-mode');
+                document.getElementById('auth-btn').textContent = "Admin Login";
+            } else {
+                // Login
+                const guess = prompt("Enter Admin Password:");
+                if (guess === ADMIN_PASS) {
+                    document.body.classList.add('admin-mode');
+                    document.getElementById('auth-btn').textContent = "Log Out";
+                } else if (guess !== null) {
+                    alert("Incorrect Password.");
+                }
+            }
+        }
+
+        function updateRankNumbers(listElement) {
+            const items = listElement.querySelectorAll('.rank-item');
+            items.forEach((item, index) => {
+                item.querySelector('.rank-number').textContent = index + 1;
+            });
+        }
+
+        function moveUp(btn) {
+            const item = btn.closest('.rank-item');
+            const prev = item.previousElementSibling;
+            if (prev) {
+                item.parentNode.insertBefore(item, prev);
+                updateRankNumbers(item.parentNode);
+            }
+        }
+
+        function moveDown(btn) {
+            const item = btn.closest('.rank-item');
+            const next = item.nextElementSibling;
+            if (next) {
+                item.parentNode.insertBefore(next, item);
+                updateRankNumbers(item.parentNode);
+            }
+        }
+
+        function deleteItem(btn) {
+            if (confirm("Are you sure you want to remove this entry?")) {
+                const item = btn.closest('.rank-item');
+                const list = item.parentNode;
+                item.remove();
+                updateRankNumbers(list);
+            }
+        }
+
+        function addNewItem(btn) {
+            const name = prompt("Enter the name of the new entry:");
+            if (!name) return;
+
+            const list = btn.closest('.category').querySelector('.rank-list');
+            
+            const newItemHTML = `
+                <div class="rank-item">
+                    <div class="item-content">
+                        <span class="rank-number">#</span>
+                        <span class="item-name">${name}</span>
+                    </div>
+                    <div class="admin-controls admin-only">
+                        <button onclick="moveUp(this)">↑</button>
+                        <button onclick="moveDown(this)">↓</button>
+                        <button class="btn-danger" onclick="deleteItem(this)">X</button>
+                    </div>
+                </div>
+            `;
+            
+            list.insertAdjacentHTML('beforeend', newItemHTML);
+            updateRankNumbers(list);
+        }
+
+        function exportHTML() {
+            // Briefly remove admin mode so the exported file doesn't start in admin mode
+            document.body.classList.remove('admin-mode');
+            document.getElementById('auth-btn').textContent = "Admin Login";
+            
+            // Grab the entire current HTML state
+            const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            
+            // Create a downloadable blob
+            const blob = new Blob([htmlContent], { type: "text/html" });
+            const url = URL.createObjectURL(blob);
+            
+            // Trigger download
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "ShreyashRanksLive_Updated.html";
+            document.body.appendChild(a);
+            a.click();
+            
+            // Cleanup
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert("Updated file downloaded! Upload this new file to your server to update the site.");
+        }
+    </script>
+</body>
+</html>
